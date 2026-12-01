@@ -6,4 +6,12 @@
         FROM sys_user
         WHERE username = #{username}
     </select>
+
+    <update id="updatePassword">
+        UPDATE sys_user SET password = #{password} WHERE id = #{id}
+    </update>
+
+    <select id="findAllUsers" resultType="com.example.day31springbootnew.entity.User">
+        SELECT id, username, password, role, display_name FROM sys_user
+    </select>
 </mapper>

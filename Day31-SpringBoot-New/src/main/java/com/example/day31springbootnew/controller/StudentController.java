@@ -1,5 +1,6 @@
 package com.example.day31springbootnew.controller;
 
+import com.example.day31springbootnew.annotation.RequireRole;
 import com.example.day31springbootnew.common.PageResult;
 import com.example.day31springbootnew.common.Result;
 import com.example.day31springbootnew.service.StudentService;
@@ -35,6 +36,7 @@ public class StudentController {
         return Result.success(null);
     }
 
+    @RequireRole("boss")
     @Operation(summary = "修改学生")
     @PutMapping("/students/{id}")
     public Result<Void> updateStudent(@PathVariable Integer id, @Valid @RequestBody Student student) {
@@ -42,6 +44,7 @@ public class StudentController {
         return Result.success(null);
     }
 
+    @RequireRole("boss")
     @Operation(summary = "删除学生")
     @DeleteMapping("/students/{id}")
     public Result<Void> deleteStudent(@PathVariable Integer id) {
